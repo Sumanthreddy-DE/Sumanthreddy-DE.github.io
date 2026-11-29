@@ -43,6 +43,22 @@ def test_eval_table_lists_eighteen_questions(page, site_url):
     assert page.locator(".evaltab tbody tr").count() == 29
 
 
+def test_eval_table_tally_matches_stated_run(page, site_url):
+    # The run line on fragen.html and on the case-study page must state exactly what the table shows.
+    page.goto(f"{site_url}/fragen.html")
+    res = page.locator(".evaltab td.res").all_inner_texts()
+    ok = sum(r == "bestanden" for r in res)
+    partial = sum(r.startswith("teilweise") for r in res)
+    failed = sum(r.startswith("nicht bestanden") for r in res)
+    assert (ok, partial, failed, len(res)) == (24, 5, 0, 29)
+    line = "24 bestanden, 5 teilweise, 0 nicht bestanden"
+    assert "Lauf vom 28.11.2026" in page.locator(".evalfoot").inner_text()
+    assert line in page.locator(".evalfoot").inner_text()
+    page.goto(f"{site_url}/projekte/lebenslauf-assistent.html")
+    metric = page.locator(".metric-line", has_text="Letzter vollständiger Lauf").inner_text()
+    assert "29 Fragen, 28.11.2026" in metric and line in metric
+
+
 def test_without_javascript_prepared_answers_are_readable(browser, site_url):
     context = browser.new_context(java_script_enabled=False)
     pg = context.new_page()
