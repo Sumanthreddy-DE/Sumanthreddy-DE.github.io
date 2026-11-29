@@ -104,10 +104,10 @@ def test_newest_hackathon_comes_first(page, site_url):
     assert expect_text in first.locator("h3").inner_text()
 
 
-def test_hero_states_availability_and_has_direct_mail_button(page, site_url):
+def test_hero_states_availability_and_has_contact_button_with_mailto(page, site_url):
     page.goto(f"{site_url}/index.html")
     assert page.locator(".hero .avail").inner_text() == "Offen für Stellen als Machine Learning Engineer im Engineering, sofort verfügbar."
-    mail = page.locator(".hero a.btn", has_text="E-Mail schreiben")
+    mail = page.locator(".hero a.btn", has_text="Kontakt")
     assert mail.get_attribute("href") == "mailto:sumanthreddy.settipalli@gmail.com"
     # the hero CTA is visible without scrolling at laptop and phone height
     for size in ({"width": 1280, "height": 800}, {"width": 390, "height": 844}):
