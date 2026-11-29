@@ -114,3 +114,10 @@ def test_hero_states_availability_and_has_direct_mail_button(page, site_url):
         page.set_viewport_size(size)
         box = mail.bounding_box()
         assert box["y"] + box["height"] <= size["height"], (size, box)
+
+
+def test_blog_intro_merges_tagline_and_original_line(page, site_url):
+    page.goto(f"{site_url}/blog.html")
+    assert page.locator(".page-hero h1").inner_text() == "Laut gedacht"
+    intro = page.locator(".page-hero p").inner_text()
+    assert intro == "Notizen vom Bauen von KI-Systemen im Betrieb. Hier schreibe ich über die Werkzeuge, mit denen ich arbeite."
