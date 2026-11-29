@@ -28,6 +28,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-w); letter-
 .hero .sub { font-family: var(--display); font-weight: 400; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.3; margin: 20px auto 0; max-width: 100%; }
 .hero .sub .keep-together { white-space: nowrap; }
 .hero .meta { margin-top: 28px; }
+.hero .avail { margin: 20px auto 0; text-wrap: balance; font-size: 1.0625rem; line-height: 1.45; }
 .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
 .btn { display: inline-block; font-size: .9375rem; font-weight: 600; text-decoration: none; padding: 13px 24px; border: 1px solid var(--cream); }
 .btn.fill { background: var(--cream); color: var(--black); }
