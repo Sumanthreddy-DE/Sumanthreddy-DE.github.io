@@ -173,7 +173,7 @@ Sie liest Geometrie und Zwangsbedingungen über die NXOpen API direkt aus der Ba
 
 ### Zuordnung als Klassifikationsproblem
 
-Diese Zuordnung übernimmt ein Klassifikationsmodell auf 41 Constraint-Merkmalen je Bauteilpaar, validiert auf das passende Gelenk in PTC Creo. Den Trainingsdatensatz habe ich selbst aufgebaut: öffentliche STEP-Dateien geparst und daraus Paare aus Zwangsbedingung und Gelenk extrahiert. Validiert wurde gegen reale Modelle in PTC Creo.
+Diese Zuordnung übernimmt ein Transformer-Modell in TensorFlow: Es klassifiziert auf 41 Constraint-Merkmalen je Bauteilpaar das passende Gelenk in PTC Creo. Den Trainingsdatensatz habe ich selbst aufgebaut: öffentliche STEP-Dateien geparst und daraus Paare aus Zwangsbedingung und Gelenk extrahiert. Validiert wurde gegen reale Modelle in PTC Creo.
 
 ### Die Pipeline prüft sich selbst
 

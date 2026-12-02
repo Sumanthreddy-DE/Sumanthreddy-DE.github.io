@@ -58,7 +58,7 @@
 
         <h2 class="sub-head">Zuordnung als Klassifikationsproblem</h2>
 
-        <p>Diese Zuordnung übernimmt ein Klassifikationsmodell auf 41 Constraint-Merkmalen je Bauteilpaar, validiert auf das passende Gelenk in PTC Creo. Den Trainingsdatensatz habe ich selbst aufgebaut: öffentliche STEP-Dateien geparst und daraus Paare aus Zwangsbedingung und Gelenk extrahiert. Validiert wurde gegen reale Modelle in PTC Creo.</p>
+        <p>Diese Zuordnung übernimmt ein Transformer-Modell in TensorFlow: Es klassifiziert auf 41 Constraint-Merkmalen je Bauteilpaar das passende Gelenk in PTC Creo. Den Trainingsdatensatz habe ich selbst aufgebaut: öffentliche STEP-Dateien geparst und daraus Paare aus Zwangsbedingung und Gelenk extrahiert. Validiert wurde gegen reale Modelle in PTC Creo.</p>
 
         <h2 class="sub-head">Die Pipeline prüft sich selbst</h2>
 
@@ -69,7 +69,7 @@
         <div class="entry-foot">
           <div class="stack">TensorFlow, NXOpen API, Siemens NX, PTC Creo, MATLAB Simscape</div>
           <div class="entry-links">
-            <a class="lnk" href="https://github.com/Sumanthreddy-DE/NX-Constraints-training">Code für das Klassifikationsmodell</a>
+            <a class="lnk" href="https://github.com/Sumanthreddy-DE/NX-Constraints-training">Code für das Transformer-Modell</a>
           </div>
         </div>
       </div>
